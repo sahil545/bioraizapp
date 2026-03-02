@@ -227,7 +227,7 @@ localStorage.getItem('fcm_token')
 
 The app automatically sends tokens to:
 ```
-POST https://app.curasiamedilabs.com/wp-json/ogb/v1/fcm/register
+POST https://bioraizapp.bioversalremedies.com/wp-json/ogb/v1/fcm/register
 ```
 
 **Payload:**

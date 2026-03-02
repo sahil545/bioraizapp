@@ -239,7 +239,7 @@ await PushNotifications.requestPermissions();
 
 The app connects to:
 ```
-https://app.curasiamedilabs.com/wp-json/ogb/v1
+https://bioraizapp.bioversalremedies.com/wp-json/ogb/v1
 ```
 
 All API endpoints remain the same as web version:
