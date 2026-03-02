@@ -1,0 +1,175 @@
+════════════════════════════════════════════════════════════════
+  ORANGE BIOTECH - FCM PUSH NOTIFICATIONS
+  Quick Command Reference
+════════════════════════════════════════════════════════════════
+
+✅ SETUP COMPLETE!
+Firebase Project: orangeapp-7e406
+Package Name: in.orangebiotech.app
+
+────────────────────────────────────────────────────────────────
+🚀 BUILD & TEST COMMANDS
+────────────────────────────────────────────────────────────────
+
+Build app:
+  npm run build
+
+Sync to Android:
+  npx cap sync android
+
+Run on device:
+  npm run android:run
+
+Build APK:
+  npm run android:build
+
+
+────────────────────────────────────────────────────────────────
+🔍 GET FCM TOKEN
+────────────────────────────────────────────────────────────────
+
+From Logcat:
+  adb logcat | grep "FCM Token"
+
+From Chrome DevTools:
+  1. Open: chrome://inspect
+  2. Click "inspect" on your device
+  3. Console: localStorage.getItem('fcm_token')
+
+From device console:
+  adb shell
+  run-as in.orangebiotech.app
+  cat /data/data/in.orangebiotech.app/shared_prefs/*.xml
+
+
+────────────────────────────────────────────────────────────────
+📤 SEND TEST NOTIFICATION
+────────────────────────────────────────────────────────────────
+
+Method 1: Firebase Console (EASIEST)
+  1. https://console.firebase.google.com/
+  2. Select: orangeapp-7e406
+  3. Cloud Messaging → Send test message
+  4. Paste FCM token → Send
+
+Method 2: cURL
+  curl -X POST https://fcm.googleapis.com/fcm/send \
+    -H "Authorization: key=YOUR_SERVER_KEY" \
+    -H "Content-Type: application/json" \
+    -d '{
+      "to": "DEVICE_FCM_TOKEN",
+      "notification": {
+        "title": "Test",
+        "body": "Hello from FCM!"
+      }
+    }'
+
+
+────────────────────────────────────────────────────────────────
+🐛 DEBUGGING COMMANDS
+────────────────────────────────────────────────────────────────
+
+View all logs:
+  adb logcat
+
+Filter FCM logs:
+  adb logcat | grep -E "(FCM|firebase|notification|Push)"
+
+Check notification permission:
+  adb shell dumpsys notification_listener | grep "in.orangebiotech.app"
+
+Clear app data:
+  adb shell pm clear in.orangebiotech.app
+
+Force stop app:
+  adb shell am force-stop in.orangebiotech.app
+
+Restart app:
+  adb shell am start -n in.orangebiotech.app/.MainActivity
+
+Check google-services.json:
+  cat android/app/google-services.json | grep package_name
+
+
+────────────────────────────────────────────────────────────────
+📋 VERIFICATION CHECKLIST
+────────────────────────────────────────────────────────────────
+
+[ ] App builds successfully
+[ ] Permission prompt appears (Android 13+)
+[ ] FCM token generated (check Logcat)
+[ ] Token sent to backend (check Logcat)
+[ ] Test notification received from Firebase Console
+[ ] Notification appears in notification tray
+[ ] Tapping notification opens app
+[ ] Foreground notification shows toast
+
+
+────────────────────────────────────────────────────────────────
+📝 BACKEND API ENDPOINT
+────────────────────────────────────────────────────────────────
+
+Token Registration (Automatic):
+  POST https://app.curasiamedilabs.com/wp-json/ogb/v1/fcm/register
+
+  Headers:
+    Authorization: Bearer <jwt_token>
+    Content-Type: application/json
+
+  Body:
+    {
+      "fcm_token": "...",
+      "platform": "android",
+      "device_info": { ... }
+    }
+
+
+────────────────────────────────────────────────────────────────
+📚 DOCUMENTATION
+────────────────────────────────────────────────────────────────
+
+Quick Test (3 min):    FCM_QUICK_TEST.md
+Full Guide:            FCM_PUSH_NOTIFICATIONS_GUIDE.md
+Setup Summary:         FCM_SETUP_COMPLETE.md
+This Reference:        FCM_COMMANDS.txt
+
+
+────────────────────────────────────────────────────────────────
+🔗 USEFUL LINKS
+────────────────────────────────────────────────────────────────
+
+Firebase Console:
+  https://console.firebase.google.com/project/orangeapp-7e406
+
+Cloud Messaging:
+  https://console.firebase.google.com/project/orangeapp-7e406/notification
+
+Firebase Docs:
+  https://firebase.google.com/docs/cloud-messaging
+
+Capacitor Docs:
+  https://capacitorjs.com/docs/apis/push-notifications
+
+
+────────────────────────────────────────────────────────────────
+⚡ QUICK TEST (3 MINUTES)
+────────────────────────────────────────────────────────────────
+
+1. Run app:
+   npm run android:run
+
+2. Get token:
+   adb logcat | grep "FCM Token"
+
+3. Test notification:
+   Firebase Console → Send test message
+
+4. Verify:
+   Notification appears on device ✅
+
+
+════════════════════════════════════════════════════════════════
+
+Ready to test? Start here: FCM_QUICK_TEST.md
+
+════════════════════════════════════════════════════════════════

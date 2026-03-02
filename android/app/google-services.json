@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "417179775964",
+    "project_id": "orangeapp-7e406",
+    "storage_bucket": "orangeapp-7e406.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:417179775964:android:4286f72b16d61df50b5519",
+        "android_client_info": {
+          "package_name": "in.orangebiotech.app"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyCoU4fSaZQVlOu4MTX25RebeSuNYlL5jPY"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
